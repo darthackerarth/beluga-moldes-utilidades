@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 244">
+<defs><linearGradient id="sea" x2=".15" y2="1"><stop stop-color="#a2defb"/><stop offset=".55" stop-color="#559dd4"/><stop offset="1" stop-color="#275885"/></linearGradient></defs>
+<g stroke="#14375a" stroke-width="5" stroke-linejoin="round" fill="url(#sea)">
+<path d="M181 171Q181 208 222 228Q238 206 220 166Z"/>
+<path d="M153 178Q88 171 62 138Q29 151 5 123Q21 90 59 94Q59 70 87 63Q104 86 92 107Q85 126 112 116C147 100 175 9 241 12C292 12 329 69 306 139Q297 171 184 181Q187 201 151 233Q134 203 153 178Z"/>
+</g>
+<path fill="#fff" opacity=".74" d="M168 73Q263 -43 304 79Q252 -9 168 73M68 139Q101 161 150 168L146 174Q91 166 68 139M184 175L177 132Q198 195 302 137Q286 165 184 175"/>
+<g fill="#14375a"><ellipse cx="204" cy="87" rx="13" ry="22"/><ellipse cx="204" cy="87" rx="9" ry="17" fill="white"/><ellipse cx="205" cy="94" rx="7" ry="13"/><circle cx="209" cy="85" r="3" fill="white"/><path d="M190 75Q197 44 218 66Q201 37 190 75M174 123Q182 116 195 125L185 124Q192 185 258 149Q294 132 306 134L304 139C275 133 193 210 181 124Z"/></g></svg>
