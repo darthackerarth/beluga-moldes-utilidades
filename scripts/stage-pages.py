@@ -12,7 +12,7 @@ for file in root.rglob('*'):
     target = file.relative_to(root)
     if target.parts[0] == '_not-found':
         continue
-    if target.name.startswith('__'):
+    if target.name.startswith('_'):
         include.append(str(target))
     target.parent.mkdir(parents=True, exist_ok=True)
     copy2(file, target)
