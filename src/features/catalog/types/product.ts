@@ -1,12 +1,8 @@
-export type CategoryId = "moldes" | "componentes" | "utilidades";
+export type CategoryId = "copos" | "suportes" | "religiosos";
 
 export interface ProductCategory {
   id: CategoryId;
-  title: string;
   shortTitle: string;
-  description: string;
-  image: string;
-  imageAlt: string;
 }
 
 /** Modelo de apresentação independente do futuro provedor de comércio. */
@@ -17,10 +13,7 @@ export interface Product {
   categoryId: CategoryId;
   description: string;
   details: string;
-  image: string;
-  imageAlt: string;
-  reference: string;
-  demonstrative: boolean;
+  image?: string;
   highlights: readonly string[];
 }
 
