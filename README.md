@@ -91,3 +91,7 @@ Fontes, autores, licenças e alterações estão em [docs/image-sources.md](docs
 Foco visível, navegação por teclado, link de salto, menu com Escape e fechamento por interação externa, filtros com `aria-pressed` e contagem anunciada. Efeitos respeitam `prefers-reduced-motion`. Imagens têm proporção reservada e carregamento tardio, exceto as prioritárias. Fontes locais eliminam requisições ao Google durante a navegação.
 
 Execute as verificações antes de cada entrega. A verificação da exportação não substitui revisão visual em navegador e dispositivos reais. Resultados desta implementação são registrados em [docs/qa.md](docs/qa.md).
+
+## GitHub Pages
+
+Execute `bash scripts/pages.sh` para gerar e validar a versão com o prefixo do projeto. A branch gh-pages contém somente a exportação com .nojekyll. Enquanto a origem for a raiz da branch de desenvolvimento, atualize também a cópia estática com `python scripts/stage-pages.py`. O arquivo _config.yml limita a publicação do Jekyll aos arquivos públicos. Não use essa cópia para a Netlify.

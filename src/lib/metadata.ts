@@ -10,7 +10,7 @@ export function pageMetadata(
     title,
     description,
     ...(company.siteUrl
-      ? { alternates: { canonical: new URL(path, company.siteUrl).href } }
+      ? { alternates: { canonical: company.siteUrl + path } }
       : {}),
     openGraph: {
       title: `${title} | ${company.name}`,
@@ -18,11 +18,11 @@ export function pageMetadata(
       siteName: company.name,
       locale: "pt_BR",
       type: "website",
-      ...(company.siteUrl ? { url: new URL(path, company.siteUrl).href } : {}),
+      ...(company.siteUrl ? { url: company.siteUrl + path } : {}),
       images: [
         {
           url: company.siteUrl
-            ? new URL("/images/social-card.jpg", company.siteUrl).href
+            ? company.siteUrl + "/images/social-card.jpg"
             : "/images/social-card.jpg",
           width: 1200,
           height: 630,
@@ -34,7 +34,7 @@ export function pageMetadata(
       card: "summary_large_image",
       title: `${title} | ${company.name}`,
       description,
-      images: ["/images/social-card.jpg"],
+      images: [(company.siteUrl ?? "") + "/images/social-card.jpg"],
     },
   };
 }

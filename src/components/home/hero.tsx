@@ -32,7 +32,7 @@ export function Hero() {
         <div className="hero-visual">
           <div className="hero-photo">
             <Image
-              src="/images/detail.webp"
+              src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/images/detail.webp"}
               alt="Molde de injeção plástica aberto com cavidades e elementos metálicos de precisão — fotografia ilustrativa"
               fill
               sizes="(max-width: 899px) 100vw, 50vw"

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageIntro } from "@/components/ui/page-intro";
 import { ProductCatalog } from "@/features/catalog/components/product-catalog";
 import { catalogService } from "@/features/catalog/services/catalog";
@@ -77,12 +78,12 @@ export default async function Catalog() {
           </div>
           <div className="routes">
             {prints.map((title) => (
-              <a
+              <Link
                 href={quote("produtos", "Copo da Santa — " + title)}
                 key={title}
               >
                 <strong>{title}</strong>Consultar estampa
-              </a>
+              </Link>
             ))}
           </div>
         </div>

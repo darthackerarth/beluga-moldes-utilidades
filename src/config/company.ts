@@ -15,7 +15,7 @@ export const company: {
   wordmark: {
     title: "beluga",
     subtitle: "MOLDES E UTILIDADES",
-    logoPath: "/icon.svg",
+    logoPath: (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/icon.svg",
   },
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || null, // Substituir por DDI + DDD + número, somente dígitos.
   email: process.env.NEXT_PUBLIC_EMAIL || null, // Substituir pelo e-mail comercial confirmado.

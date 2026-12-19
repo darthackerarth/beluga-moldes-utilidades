@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Conheça a Beluga Moldes e Utilidades: moldes para injeção plástica, componentes e aplicações industriais.",
   applicationName: company.name,
   robots: { index: Boolean(company.siteUrl), follow: Boolean(company.siteUrl) },
-  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
+  icons: { icon: company.wordmark.logoPath!, apple: (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/apple-icon.png" },
 };
 export const viewport: Viewport = { themeColor: "#123B67" };
 

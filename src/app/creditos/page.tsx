@@ -89,7 +89,7 @@ export default function CreditsPage() {
                   .
                 </p>
                 <p>
-                  <a href={`/images/${source.local}`}>Ver arquivo utilizado</a>.
+                  <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/${source.local}`}>Ver arquivo utilizado</a>.
                   Alterações: redimensionamento, compressão e conversão para
                   WebP; recorte visual na página.
                 </p>

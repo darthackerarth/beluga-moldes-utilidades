@@ -17,7 +17,7 @@ const products = records.map((product) => {
           ? product.title + " e " + prints[i + 1]
           : product.title + " — " + product.description,
     }))
-    .filter(({ src }) => existsSync("public" + src));
+    .filter(({ src }) => existsSync("public" + src)).map(image => ({...image,src:(process.env.NEXT_PUBLIC_BASE_PATH ?? "")+image.src}));
   return { ...product, images };
 });
 

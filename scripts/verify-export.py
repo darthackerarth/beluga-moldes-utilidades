@@ -1,4 +1,5 @@
 """Check the actual exported HTML, local links, image/font/script assets and sitemap."""
+import os
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -47,6 +48,7 @@ for path in ROOT.rglob('*.html'):
 
 def target_path(url, current):
     path = unquote(urlsplit(url).path)
+    path = path.removeprefix(os.getenv("NEXT_PUBLIC_BASE_PATH", ""))
     target = ROOT / path.lstrip('/') if path.startswith('/') else current.parent / path
     if not path: target = current
     if target.is_dir(): target = target / 'index.html'

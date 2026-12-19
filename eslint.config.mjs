@@ -20,5 +20,5 @@ export default defineConfig([
     ...reactHooks.configs.flat.recommended,
     files: ["src/**/*.{ts,tsx}"],
   },
-  globalIgnores([".next/**", "out/**", "dist/**", ".qa/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "dist/**", "_next/**", ".qa/**", "next-env.d.ts"]),
 ]);
