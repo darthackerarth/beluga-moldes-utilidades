@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1] / 'out'
 REQUIRED = ['index.html', 'sobre/index.html', 'solucoes/index.html',
-            'produtos/index.html', 'contato/index.html', 'privacidade/index.html',
+            'revendedores/index.html', 'formulario.html', '_redirects', 'favicon.ico', 'produtos/index.html', 'contato/index.html', 'privacidade/index.html',
             'creditos/index.html', '404.html', 'sitemap.xml', 'robots.txt', '_headers',
             'icon.svg', 'apple-icon.png', 'fonts/inter-latin.woff2', 'fonts/manrope-latin.woff2']
 errors = []
@@ -73,7 +73,7 @@ if sitemap.exists():
         if not target_path(loc.text, ROOT / 'index.html').is_file(): errors.append(f'Sitemap: rota ausente {loc.text}')
 
 product_pages = list((ROOT / 'produtos').glob('*/index.html'))
-if len(product_pages) < 6: errors.append('Esperadas pelo menos seis páginas estáticas de produto.')
+if len(product_pages) != 7: errors.append('Esperadas sete páginas estáticas de produto.')
 if not list((ROOT / '_next/static').rglob('*.js')): errors.append('JavaScript estático não encontrado.')
 if errors:
     raise SystemExit('\n'.join(errors))

@@ -25,3 +25,14 @@ Os nomes e marcas eventualmente presentes nas fotografias pertencem aos respecti
 - **Manrope**, Mikhail Sharanda: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope), SIL Open Font License 1.1. Arquivos `public/fonts/manrope-latin.woff2` e `manrope-LICENSE.txt`.
 - WOFF2 variáveis, subconjunto latino com caracteres portugueses, baixadas de `fonts.gstatic.com` a partir da folha oficial Google Fonts. Servidas localmente, sem conexão externa durante a navegação.
 - Símbolo, wordmark, favicon e composição de compartilhamento: proposta criada para esta apresentação; não se afirma que seja uma identidade previamente aprovada pelo cliente.
+
+## Material de Luciano
+
+O novo SVG foi desenhado com base na prévia da baleia (0332). O repositório original não tinha marca oficial configurada. Confirmar o desenho com a Beluga. O cartão social histórico é uma composição do projeto anterior.
+
+A prévia do catálogo (0337) permitiu conferir séries, embalagem, materiais e amostras aproximadas de cores. As prévias de 0338, 0339 e 0340 mostram os pares de Nossa Senhora Aparecida com Menina Cega, Velas e Pesca, respectivamente. Os JPGs não estavam acessíveis como arquivos. A foto de Libertação do Escravo (0341) e as orientações 0334 a 0336 não puderam ser verificadas visualmente. As capturas de orientações não entram no site.
+
+1. Conferir a correspondência visual e a autorização dos originais antes do uso. Preservar os JPGs fora de public e do Git.
+2. Para as mesmas composições das prévias, executar `node scripts/prepare-photos.mjs /caminho/dos/originais` na raiz após npm ci. O script usa sharp disponível com o Next, corrige a orientação, recorta e grava WebPs sem ampliar em `.qa/fotos`. Conferir cada recorte, sobretudo a legibilidade nas fotos pequenas do impresso. Solicitar fotos maiores se necessário.
+3. Copiar apenas imagens aprovadas para `public/images/produtos/`. Os nomes das séries correspondem aos slugs. A galeria usa `menina-cega.webp`, `velas.webp`, `pesca.webp` e `libertacao.webp`. Preparar esta última manualmente após conferir a composição.
+4. Rodar novo build e verificar as fichas. Ausências não resultam em imagens genéricas.
