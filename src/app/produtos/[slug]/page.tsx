@@ -1,3 +1,4 @@
+import { quote } from "@/lib/quote";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, MessageSquare } from "lucide-react";
@@ -25,7 +26,7 @@ export async function generateMetadata({
   return product
     ? pageMetadata(
         product.title,
-        `${product.description} Referência demonstrativa da Beluga Moldes e Utilidades.`,
+        `${product.description} Consulte a Beluga para pedidos em quantidade.`,
         `/produtos/${slug}/`,
       )
     : {};
@@ -46,6 +47,19 @@ export default async function ProductPage({
   const related = products.filter((item) => item.id !== product.id).slice(0, 3);
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: product.title,
+            description: product.description,
+            brand: { "@type": "Brand", name: "Beluga" },
+            category: category?.shortTitle,
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="section">
         <div className="container">
           <nav
@@ -60,25 +74,21 @@ export default async function ProductPage({
           </nav>
           <div className="product-detail">
             <div>
-              <div className="detail-photo">
-                <Image
-                  src={product.image}
-                  alt={product.imageAlt}
-                  fill
-                  sizes="(max-width: 650px) 100vw, 55vw"
-                  priority
-                />
-              </div>
-              <p className="image-credit-caption">
-                Fotografia externa de referência. Não representa produto próprio
-                da Beluga.
-              </p>
+              <p className="eyebrow">{category?.shortTitle}</p>
+              <h1>{product.title}</h1>
+              {product.images?.map(({ src, alt }, i) => (
+                <div key={src} className="detail-photo">
+                  <Image
+                    src={src}
+                    alt={alt}
+                    fill
+                    loading={i === 0 ? "eager" : "lazy"}
+                    sizes="(max-width:650px) 100vw, 50vw"
+                  />
+                </div>
+              ))}
             </div>
             <div className="detail-copy">
-              <p className="eyebrow">
-                {category?.shortTitle} · {product.reference}
-              </p>
-              <h1>{product.title}</h1>
               <p className="lead">{product.description}</p>
               <p>{product.details}</p>
               <ul className="detail-highlights">
@@ -90,10 +100,10 @@ export default async function ProductPage({
                 ))}
               </ul>
               <ReferenceNote>
-                Referência demonstrativa. A apresentação não confirma
-                disponibilidade, especificações ou capacidade de produção.
+                Consulte disponibilidade e condições comerciais antes de fazer
+                seu pedido.
               </ReferenceNote>
-              <ButtonLink href="/contato/#canais">
+              <ButtonLink href={quote("produtos", product.title)}>
                 <MessageSquare size={17} aria-hidden="true" />
                 Solicitar informações
               </ButtonLink>
@@ -106,10 +116,10 @@ export default async function ProductPage({
           <div className="section-topline">
             <SectionHeading
               eyebrow="CONTINUE EXPLORANDO"
-              title="Outras possibilidades."
+              title="Outros produtos"
             />
             <ButtonLink href="/produtos/" variant="outline">
-              Ver todas as referências
+              Ver catálogo
             </ButtonLink>
           </div>
           <div className="product-grid">

@@ -1,6 +1,6 @@
 # Beluga Moldes e Utilidades
 
-Site institucional brasileiro com identidade industrial em azul, hero fotográfico, catálogo demonstrativo filtrável e seis páginas estáticas de produto. Preparado para revisão pelo Netlify Drop e futura integração de comércio.
+Site institucional brasileiro com identidade industrial em azul, hero fotográfico, catálogo filtrável com seis séries, coleção religiosa e três fluxos de orçamento. Preparado para revisão pelo Netlify Drop e futura integração de comércio.
 
 ## Stack
 
@@ -44,11 +44,13 @@ O script usa `set -Eeuo pipefail`, interrompe em caso de falha e só substitui o
 
 ## Conteúdo e informações da empresa
 
-Edite **`src/config/company.ts`** para nome, wordmark/logo, WhatsApp (DDI + DDD + número), e-mail, endereço, horários, redes sociais e `siteUrl`. Valores `null` ou listas vazias são placeholders intencionais. Nenhum contato real foi inventado. Canais ainda não configurados aparecem como pendentes, sem links falsos. Ao preencher contatos válidos, links `mailto:` e `wa.me` são ativados automaticamente no próximo build. O site não tem formulário.
+Edite **`src/config/company.ts`** para nome, wordmark/logo, WhatsApp (DDI + DDD + número), e-mail, endereço, horários, redes sociais e `siteUrl`. Valores `null` ou listas vazias são placeholders intencionais. Nenhum contato real foi inventado. Canais ainda não configurados aparecem como pendentes, sem links falsos. Ao preencher contatos válidos, links `mailto:` e `wa.me` são ativados automaticamente no próximo build. Os contatos também podem ser definidos por `NEXT_PUBLIC_WHATSAPP` e `NEXT_PUBLIC_EMAIL` no build. Sem número, o visitante revisa o texto e seleciona o contato no WhatsApp. Nenhuma mensagem é enviada automaticamente.
 
-`siteUrl: null` indica apresentação privada: metadados usam o domínio reservado `https://beluga.example`, há `noindex` e `robots.txt` bloqueia indexação. Antes da publicação comercial, informe o domínio real completo, faça novo build e confira canonical, Open Graph e `sitemap.xml`. Não se declara posse de domínio comercial fictício.
+Para receber pedidos pelo site, habilite a detecção de formulários da Netlify, configure notificações e confira se o formulário `comercial` de `public/formulario.html` foi detectado após a implantação de teste. Somente então defina `NEXT_PUBLIC_NETLIFY_FORMS=true` e gere outra exportação. Teste o recebimento antes do lançamento. Fora da Netlify, deixe essa variável ausente. Nenhuma variável pública deve conter credenciais.
 
-Textos ficam em `src/app`. Missão, valores, categorias e descrições de negócio estão identificados como propostas para validação. Confirmar identidade/logo, escopo, catálogo e práticas reais de privacidade antes do lançamento definitivo. Não há certificações, anos de experiência, métricas, clientes ou capacidades fabricadas.
+`siteUrl: null` indica apresentação privada: metadados usam o domínio reservado `https://beluga.example`, há `noindex` e `robots.txt` bloqueia indexação. Antes da publicação comercial, defina `NEXT_PUBLIC_SITE_URL` com o domínio HTTPS completo (ou confirme a URL automática da Netlify em produção), faça novo build e confira canonical, Open Graph e `sitemap.xml`. Não se declara posse de domínio comercial fictício.
+
+Textos ficam em `src/app`. Confirmar identidade/logo, escopo, catálogo e práticas reais de privacidade antes do lançamento definitivo. Não há certificações, anos de experiência, métricas, clientes ou capacidades fabricadas.
 
 ## Produtos e estrutura
 
@@ -76,13 +78,13 @@ O contrato assíncrono `CatalogService` permite trocar dados locais por um adapt
 
 ## Imagens
 
-Substitua arquivos em `public/images` por fotografias autorizadas e otimizadas, preferencialmente WebP; mantenha dimensões adequadas (aproximadamente 1200–1600 px, idealmente abaixo de 200 KB). Atualize caminhos e textos alternativos nos dados/componentes. Não use fotos de moldes culinários ou artesanato. As imagens atuais são externas e não retratam a empresa.
+Substitua arquivos em `public/images` por fotografias autorizadas e otimizadas, preferencialmente WebP; mantenha dimensões adequadas (aproximadamente 1200–1600 px, idealmente abaixo de 200 KB). Atualize caminhos e textos alternativos nos dados/componentes. Não use fotos de moldes culinários ou artesanato. As fotos industriais são ilustrativas e não retratam a empresa. A inclusão das fotografias comerciais está documentada em [Imagens](docs/image-sources.md).
 
 Fontes, autores, licenças e alterações estão em [docs/image-sources.md](docs/image-sources.md) e na página pública `/creditos/`. `components.webp` permanece sob CC BY-SA 4.0; mantenha atribuição e licença em qualquer derivação. A composição Open Graph fica em `public/images/social-card.jpg` (1200 × 630).
 
 ## Páginas
 
-`/`, `/sobre/`, `/solucoes/`, `/produtos/`, `/produtos/[slug]/`, `/contato/`, `/privacidade/` e `/creditos/`, além de sitemap, robots e página 404.
+`/`, `/sobre/`, `/solucoes/`, `/produtos/`, `/produtos/[slug]/`, `/revendedores/`, `/contato/`, `/privacidade/` e `/creditos/`, além de sitemap, robots e página 404.
 
 ## Qualidade
 

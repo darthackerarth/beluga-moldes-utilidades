@@ -1,6 +1,25 @@
-import { products } from "../data/products";
+import { existsSync } from "node:fs";
+import { prints, products as records } from "../data/products";
 import { categories } from "../data/categories";
 import type { CatalogService } from "../types/product";
+
+// Somente arquivos reais já revisados entram na exportação.
+const products = records.map((product) => {
+  const slugs =
+    product.id === "santa"
+      ? ["menina-cega", "velas", "pesca", "libertacao"]
+      : [product.slug];
+  const images = slugs
+    .map((slug, i) => ({
+      src: "/images/produtos/" + slug + ".webp",
+      alt:
+        product.id === "santa"
+          ? product.title + " e " + prints[i + 1]
+          : product.title + " — " + product.description,
+    }))
+    .filter(({ src }) => existsSync("public" + src));
+  return { ...product, images };
+});
 
 /** Substituir este adaptador por um provedor API; preservar os contratos da interface. */
 export const catalogService: CatalogService = {

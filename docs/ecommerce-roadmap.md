@@ -2,10 +2,10 @@
 
 ## Fundação atual
 
-O site é uma vitrine estática. Não tem preços, estoque, carrinho, contas, pagamentos, pedido simulado ou API de execução. Os dados demonstrativos ficam separados das páginas.
+O site é uma vitrine estática. Não tem preços, estoque, carrinho, contas, pagamentos, pedido simulado ou API de execução. Os dados comerciais ficam separados das páginas.
 
 - `types/product.ts`: contratos `Product`, `ProductCategory`, `CatalogQuery` e `CatalogService`.
-- `data/`: produtos e categorias locais, explicitamente demonstrativos.
+- `data/`: produtos e categorias locais, sem indicação de estoque.
 - `services/catalog.ts`: adaptador assíncrono local. Páginas recebem o mesmo contrato independentemente da fonte.
 - `components/product-catalog.tsx`: filtro no navegador, sem dependência do provedor.
 - `components/products/product-card.tsx`: apresentação reutilizável.

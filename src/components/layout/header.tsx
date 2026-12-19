@@ -34,7 +34,7 @@ export function Header() {
       )
         setOpen(false);
     };
-    const media = window.matchMedia("(min-width: 900px)");
+    const media = window.matchMedia("(min-width: 1050px)");
     const onResize = () => {
       if (media.matches) setOpen(false);
     };
@@ -67,7 +67,7 @@ export function Header() {
           ))}
         </nav>
         <Link href="/contato/" className="button button-primary header-contact">
-          <MessageSquare size={17} aria-hidden="true" /> Fale com a Beluga
+          <MessageSquare size={17} aria-hidden="true" /> Solicitar orçamento
         </Link>
         <button
           type="button"
@@ -88,18 +88,19 @@ export function Header() {
         aria-label="Navegação móvel"
         hidden={!open}
       >
-        {[...navigation, { label: "Entre em contato", href: "/contato/" }].map(
-          (item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              aria-current={active(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ),
-        )}
+        {[
+          ...navigation,
+          { label: "Solicitar orçamento", href: "/contato/" },
+        ].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={() => setOpen(false)}
+            aria-current={active(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </Link>
+        ))}
       </nav>
     </header>
   );

@@ -21,6 +21,20 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: company.name,
+              url: company.siteUrl ?? undefined,
+              logo: company.siteUrl ? company.siteUrl + "/icon.svg" : undefined,
+              email: company.email ?? undefined,
+              telephone: company.whatsapp ?? undefined,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>

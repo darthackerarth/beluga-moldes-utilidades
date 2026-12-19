@@ -1,93 +1,91 @@
-import Image from "next/image";
-import { PageIntro } from "@/components/ui/page-intro";
+import { Industry } from "@/components/industry";
 import { ButtonLink } from "@/components/ui/button-link";
-import { ReferenceNote } from "@/components/ui/reference-note";
-import { ContactBanner } from "@/components/layout/contact-banner";
-import { catalogService } from "@/features/catalog/services/catalog";
+import { PageIntro } from "@/components/ui/page-intro";
 import { pageMetadata } from "@/lib/metadata";
-
+import { quote } from "@/lib/quote";
 export const metadata = pageMetadata(
-  "Soluções industriais",
-  "Explore as categorias propostas para a Beluga: moldes para injeção plástica, componentes plásticos e utilidades industriais.",
+  "Injeção plástica terceirizada e ferramentaria",
+  "Fabricação de moldes plásticos, injeção com molde do cliente, facção industrial e venda de hora-máquina. Consulte a viabilidade do seu lote.",
   "/solucoes/",
 );
-const details = {
-  moldes: {
-    subtitle: "O projeto ganha forma no molde.",
-    points: [
-      "Geometria e aplicação da peça",
-      "Configuração do ferramental a definir",
-      "Requisitos técnicos sob consulta",
-    ],
-  },
-  componentes: {
-    subtitle: "Peças que encontram sua função.",
-    points: [
-      "Necessidades de uso e montagem",
-      "Materiais e acabamentos a confirmar",
-      "Referências para conversar sobre seu projeto",
-    ],
-  },
-  utilidades: {
-    subtitle: "Possibilidades para o dia a dia industrial.",
-    points: [
-      "Contexto e finalidade da aplicação",
-      "Compatibilidade a ser avaliada",
-      "Escopo de atendimento a confirmar",
-    ],
-  },
-};
-export default async function SolutionsPage() {
-  const categories = await catalogService.listCategories();
+export default function Solutions() {
   return (
     <>
       <PageIntro
-        eyebrow="Soluções"
-        title="Do primeiro traço à aplicação."
-        description="Conheça possibilidades no universo de moldes e produtos plásticos. O melhor ponto de partida é entender o que o seu projeto precisa."
+        eyebrow="Soluções industriais"
+        title="Injeção plástica e ferramentaria"
+        description="Contrate capacidade para um lote ou desenvolva um componente plástico sob encomenda."
       />
-      <section className="section">
-        <div className="container">
-          {categories.map((category) => (
-            <article
-              className="solution-detail"
-              key={category.id}
-              id={category.id}
-            >
-              <div className="solution-detail-photo">
-                <Image
-                  src={category.image}
-                  alt={category.imageAlt}
-                  fill
-                  sizes="(max-width: 650px) 100vw, 50vw"
-                />
-                <span className="image-label">Fotografia ilustrativa</span>
-              </div>
-              <div className="solution-detail-copy">
-                <p className="card-category">{category.title}</p>
-                <h2>{details[category.id].subtitle}</h2>
-                <p>{category.description}</p>
-                <ul>
-                  {details[category.id].points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <ButtonLink href="/contato/" variant="outline">
-                  Conversar sobre esta solução
-                </ButtonLink>
-              </div>
-            </article>
-          ))}
-          <div className="solutions-end-note">
-            <ReferenceNote>
-              Categorias e descrições provisórias. A apresentação não confirma
-              serviços, equipamentos ou capacidades específicas da Beluga.
-              Consulte a empresa para validar seu projeto.
-            </ReferenceNote>
+      <section className="section" id="injecao">
+        <div className="container split">
+          <div id="componentes">
+            <p className="eyebrow">FACÇÃO INDUSTRIAL E HORA-MÁQUINA</p>
+            <h2>Terceirização de injeção plástica</h2>
+            <p>
+              Se o planejamento e controle da produção (PCP) prevê um pico de
+              demanda, transfira parte dos lotes para aliviar a carga nas suas
+              máquinas. Gestores de produção e compradores podem consultar a
+              venda de hora-máquina ou a fabricação de componentes sob
+              encomenda.
+            </p>
+            <p>
+              A Beluga trabalha com confidencialidade comercial, controle de
+              qualidade e manutenção interna das ferramentas.
+            </p>
+            <ButtonLink href={quote("industrial")}>
+              Cotar injeção plástica
+            </ButtonLink>
+          </div>
+          <div className="panel">
+            <h3>Precisa ampliar sua capacidade produtiva?</h3>
+            <p>
+              Consulte nossa disponibilidade de máquinas e solicite um
+              orçamento. Informe a quantidade de peças, o prazo e se já tem um
+              molde.
+            </p>
+            <ButtonLink href={quote("industrial", "Terceirização de produção")}>
+              Terceirizar minha produção
+            </ButtonLink>
           </div>
         </div>
       </section>
-      <ContactBanner />
+      <Industry />
+      <section className="section" id="moldes">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">FERRAMENTARIA PRÓPRIA</p>
+            <h2>Fabricação de moldes plásticos</h2>
+            <p>
+              Integramos ferramentaria e produção para desenvolver soluções de
+              fabricação, construir novos moldes e injetar peças com ferramentas
+              fornecidas pela sua empresa. Também fazemos manutenção preventiva
+              de moldes.
+            </p>
+          </div>
+          <div>
+            <h3>Aplicações sob avaliação técnica</h3>
+            <p>
+              Avaliamos projetos para indústria elétrica, construção civil,
+              agronegócio, autopeças, bens de consumo e fabricantes de
+              componentes plásticos. A viabilidade depende das características
+              da peça e do molde.
+            </p>
+            <div className="actions">
+              <ButtonLink
+                href={quote("industrial", "Desenvolvimento de moldes")}
+              >
+                Cotar desenvolvimento de molde
+              </ButtonLink>
+              <ButtonLink
+                variant="outline"
+                href={quote("industrial", "Componentes sob encomenda")}
+              >
+                Cotar peças
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

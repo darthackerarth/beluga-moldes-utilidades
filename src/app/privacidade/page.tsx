@@ -23,11 +23,14 @@ export default function PrivacyPage() {
             constitui declaração de conformidade legal nem substitui a política
             definitiva.
           </ReferenceNote>
-          <h2>Sobre esta apresentação</h2>
+          <h2>Orçamentos e revenda</h2>
           <p>
-            Este site apresenta a Beluga Moldes e Utilidades e um catálogo
-            demonstrativo. Nesta versão, não há cadastro, contas de clientes,
-            compras, pagamentos ou formulários de envio de dados.
+            Preparar uma mensagem usa os dados no seu navegador. Ao abrir o
+            WhatsApp, o texto é compartilhado com esse serviço pela URL e pode
+            ficar no histórico do navegador. Você escolhe se deseja enviar a
+            mensagem. Quando a opção de envio pelo site estiver ativa, o botão
+            “Enviar pelo site” encaminha o formulário à Netlify para atendimento
+            comercial pela Beluga. Não inclua dados sensíveis.
           </p>
           <h2>Cookies e recursos do site</h2>
           <p>
