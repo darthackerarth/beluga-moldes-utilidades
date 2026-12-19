@@ -1,201 +1,84 @@
-import Image from "next/image";
-import Link from "next/link";
-import {
-  Blocks,
-  Box,
-  Crosshair,
-  Layers3,
-  MessagesSquare,
-  ScanLine,
-  Shapes,
-} from "lucide-react";
 import { Hero } from "@/components/home/hero";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Industry } from "@/components/industry";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ContactBanner } from "@/components/layout/contact-banner";
-import { ProductCard } from "@/components/products/product-card";
-import { catalogService } from "@/features/catalog/services/catalog";
 import { pageMetadata } from "@/lib/metadata";
-
+import Link from "next/link";
 export const metadata = pageMetadata(
-  "Moldes e soluções em plástico",
-  "Conheça a Beluga Moldes e Utilidades e explore moldes para injeção plástica, componentes e aplicações industriais.",
+  "Injeção plástica, moldes e utilidades domésticas",
+  "Terceirize a injeção de componentes, desenvolva moldes e consulte a linha de utilidades domésticas no atacado da Beluga.",
   "/",
 );
-
-export default async function HomePage() {
-  const [categories, products] = await Promise.all([
-    catalogService.listCategories(),
-    catalogService.listProducts({ limit: 3 }),
-  ]);
-  const icons = [Layers3, Box, Blocks];
+export default function Home() {
   return (
     <>
       <Hero />
       <section className="section">
-        <div className="container intro-grid">
-          <SectionHeading
-            eyebrow="ESSÊNCIA BELUGA"
-            title={
-              <>
-                A forma certa de pensar
-                <br className="hidden lg:block" /> novas possibilidades.
-              </>
-            }
-          />
-          <div className="intro-text">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">A BELUGA</p>
+            <h2>Da transformação plástica à prateleira da loja</h2>
             <p>
-              A Beluga Moldes e Utilidades atua no segmento de moldes
-              industriais para a fabricação de peças e produtos plásticos.
+              Somos uma indústria de transformação plástica. Fabricamos
+              componentes sob encomenda para outras empresas e uma linha própria
+              de utilidades domésticas para distribuidores, atacadistas e
+              lojistas.
             </p>
-            <p>
-              É nesse encontro entre projeto, forma e aplicação que apresentamos
-              nossas soluções. Um espaço para conhecer possibilidades e iniciar
-              uma conversa sobre o que a sua indústria precisa.
-            </p>
-            <Link href="/sobre/" className="text-link">
-              Conheça a Beluga
+            <Link className="text-link" href="/sobre/">
+              Sobre a Beluga
             </Link>
           </div>
-        </div>
-      </section>
-      <section className="section section-pale">
-        <div className="container">
-          <div className="section-topline">
-            <SectionHeading
-              eyebrow="NOSSAS SOLUÇÕES"
-              title={
-                <>
-                  Diferentes formas.
-                  <br />O mesmo cuidado.
-                </>
-              }
-            />
-            <p className="max-w-[340px] text-sm text-[#526779]">
-              Conheça as frentes de atuação propostas para conectar seu projeto
-              ao universo do plástico.
-            </p>
-          </div>
-          <div className="solution-grid">
-            {categories.map((category, index) => {
-              const Icon = icons[index];
-              return (
-                <article className="solution-card" key={category.id}>
-                  <Link
-                    href={`/solucoes/#${category.id}`}
-                    className="solution-image block"
-                    aria-label={`Conhecer ${category.title.toLowerCase()}`}
-                  >
-                    <Image
-                      src={category.image}
-                      alt={category.imageAlt}
-                      fill
-                      sizes="(max-width: 650px) 100vw, 33vw"
-                    />
-                  </Link>
-                  <div className="solution-body">
-                    <Icon
-                      className="solution-icon"
-                      size={25}
-                      strokeWidth={1.4}
-                      aria-hidden="true"
-                    />
-                    <h3>{category.title}</h3>
-                    <p>{category.description}</p>
-                    <Link
-                      href={`/solucoes/#${category.id}`}
-                      className="text-link"
-                    >
-                      Saiba mais
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <p className="section-note">
-            Categorias provisórias para validação. Imagens de referência, sem
-            vínculo com instalações ou produtos próprios.
-          </p>
-        </div>
-      </section>
-      <section className="quality-section">
-        <div className="container quality-grid">
-          <SectionHeading
-            eyebrow="O VALOR DOS DETALHES"
-            title={
-              <>
-                Qualidade começa
-                <br />
-                com atenção.
-              </>
-            }
-            light
-          >
-            <p>
-              Cada aplicação tem suas particularidades. Entender a necessidade,
-              organizar as informações e observar os detalhes são princípios que
-              orientam esta proposta de atuação.
-            </p>
-          </SectionHeading>
-          <div className="quality-list">
+          <div className="routes">
             {[
-              {
-                icon: Crosshair,
-                title: "Precisão como princípio",
-                text: "Um olhar atento à forma, à função e aos requisitos de cada aplicação.",
-              },
-              {
-                icon: ScanLine,
-                title: "Clareza em cada etapa",
-                text: "Informações bem definidas para alinhar expectativas desde a primeira conversa.",
-              },
-              {
-                icon: MessagesSquare,
-                title: "Seu projeto em perspectiva",
-                text: "Espaço para entender o contexto de uso e conversar sobre as possibilidades.",
-              },
-            ].map((item) => (
-              <div className="quality-item" key={item.title}>
-                <item.icon size={25} strokeWidth={1.3} aria-hidden="true" />
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </div>
+              [
+                "Injeção plástica terceirizada",
+                "Lotes, facção industrial e venda de hora-máquina",
+                "/solucoes/#injecao",
+              ],
+              [
+                "Ferramentaria e moldes",
+                "Construção e manutenção preventiva",
+                "/solucoes/#moldes",
+              ],
+              [
+                "Utilidades domésticas e festas",
+                "Copos, suportes, potes, pratos e lembrancinhas",
+                "/produtos/",
+              ],
+              [
+                "Copos personalizados e religiosos",
+                "Estampas para eventos, presentes e revenda",
+                "/produtos/#personalizados",
+              ],
+            ].map(([title, text, url]) => (
+              <Link key={url} href={url}>
+                <strong>{title}</strong>
+                {text}
+              </Link>
             ))}
           </div>
         </div>
       </section>
+      <Industry />
       <section className="section">
-        <div className="container">
-          <div className="section-topline">
-            <SectionHeading
-              eyebrow="FORMAS QUE GANHAM APLICAÇÃO"
-              title="Um olhar sobre as possibilidades."
-            />
-            <ButtonLink href="/produtos/" variant="outline">
-              Explorar o catálogo
+        <div className="container split">
+          <div>
+            <p className="eyebrow">ATACADO E DISTRIBUIÇÃO</p>
+            <h2>Compre direto da indústria</h2>
+            <p>
+              Escolha entre cinco séries de copos, suportes Camboriú e a coleção
+              Copo da Santa. Consulte cores, materiais e condições para pedidos
+              em quantidade.
+            </p>
+          </div>
+          <div className="actions">
+            <ButtonLink href="/revendedores/">
+              Tornar-se um revendedor
+            </ButtonLink>
+            <ButtonLink variant="outline" href="/produtos/#religiosos">
+              Explorar a linha religiosa
             </ButtonLink>
           </div>
-          <div className="product-grid">
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                category={
-                  categories.find(
-                    (category) => category.id === product.categoryId,
-                  )?.shortTitle ?? ""
-                }
-              />
-            ))}
-          </div>
-          <p className="section-note flex items-start gap-2">
-            <Shapes size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-            Catálogo demonstrativo. Consulte a Beluga para confirmar aplicações
-            e disponibilidade.
-          </p>
         </div>
       </section>
       <ContactBanner />

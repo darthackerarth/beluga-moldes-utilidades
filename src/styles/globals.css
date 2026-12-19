@@ -1301,7 +1301,7 @@ svg {
     height: 470px;
   }
 }
-@media (max-width: 899px) {
+@media (max-width: 1049px) {
   .container {
     width: calc(100% - 48px);
   }
@@ -1853,4 +1853,220 @@ svg {
 .contact-banner :focus-visible,
 .quality-section :focus-visible {
   outline-color: var(--sky);
+}
+
+/* Área comercial */
+.hero h1 {
+  font-size: clamp(2rem, 4.1vw, 3.75rem);
+  text-wrap: balance;
+}
+.hero h1 span {
+  color: #176e99;
+}
+.hero-description {
+  max-width: 550px;
+}
+.hero-actions,
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.actions {
+  margin-top: 22px;
+  align-items: center;
+}
+.desktop-nav {
+  gap: clamp(15px, 1.7vw, 30px);
+  margin-right: 0;
+}
+.desktop-nav a {
+  white-space: nowrap;
+}
+.mobile-nav {
+  max-height: calc(100dvh - 82px);
+  overflow: auto;
+}
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+}
+.split p:not(.eyebrow),
+.materials p {
+  margin: 16px 0;
+  color: var(--muted);
+}
+.panel,
+.materials article {
+  background: #f2f8fc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(18px, 3vw, 40px);
+}
+.routes a {
+  position: relative;
+  display: block;
+  padding: 17px 36px 17px 0;
+  border-bottom: 1px solid #97aec766;
+  font-size: 0.9rem;
+}
+.routes strong {
+  font-size: 1.18rem;
+  display: block;
+}
+.routes a:after {
+  content: "↗";
+  position: absolute;
+  right: 4px;
+  top: 20%;
+  font-size: 1.5rem;
+}
+.routes a:hover strong {
+  text-decoration: underline;
+}
+.machines {
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: var(--navy);
+  border-radius: 10px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.machines :is(th, td) {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.machines thead {
+  background: var(--navy);
+  color: white;
+}
+.machines span {
+  display: block;
+  height: 5px;
+  background: #339cc7;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+.product-card {
+  border-top: 4px solid #4c9ec8;
+  border-radius: 10px;
+}
+.product-card.suportes {
+  border-top-color: #32877b;
+}
+.product-card.religiosos {
+  border-top-color: #bd913d;
+  background: #fffbf3;
+}
+.product-card .text-link {
+  margin: 0;
+}
+.product-card h3 a:hover {
+  text-decoration: underline;
+}
+.product-card img,
+.detail-photo img {
+  object-fit: contain;
+  filter: none;
+}
+.product-detail h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 24px;
+}
+.collection {
+  background: linear-gradient(115deg, #0d2544, #184572);
+  color: white;
+}
+.collection h2 {
+  font-family: Georgia, serif;
+  color: #fff4d5;
+  font-weight: 400;
+}
+.collection .split p {
+  color: #eaf5fa;
+}
+.collection .eyebrow,
+.collection strong {
+  color: #f5d695;
+}
+.materials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+  margin-block: 32px;
+}
+.materials article {
+  padding: 24px;
+  background: white;
+}
+.materials span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+}
+.quote-layout {
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: start;
+}
+.quote-layout h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+.fields label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.wide {
+  grid-column: 1/-1;
+}
+.quote-layout :is(input, select, textarea) {
+  background: white;
+  color: var(--ink);
+  width: 100%;
+  display: block;
+  min-width: 0;
+  border: 1px solid #809aad;
+  border-radius: 5px;
+  padding: 10px;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.quote-layout form .panel {
+  margin-top: 20px;
+}
+.quote-layout textarea {
+  margin-bottom: 12px;
+}
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .machines :is(th, td) {
+    padding: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(1.85rem, 8.6vw, 2.55rem);
+  }
+  .actions .button {
+    width: 100%;
+  }
+  .brand img {
+    width: 48px;
+  }
 }

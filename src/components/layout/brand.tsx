@@ -17,7 +17,7 @@ export function Brand({
       aria-label={`${company.name} — início`}
     >
       {company.wordmark.logoPath ? (
-        <Image src={company.wordmark.logoPath} alt="" width={44} height={44} />
+        <Image src={company.wordmark.logoPath} alt="" width={65} height={50} />
       ) : (
         <svg
           className="brand-symbol"

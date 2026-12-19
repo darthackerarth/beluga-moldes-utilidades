@@ -13,7 +13,8 @@ export function Footer() {
           <div className="footer-brand">
             <Brand light />
             <p>
-              Moldes, componentes plásticos e possibilidades para a indústria.
+              Ferramentaria, injeção plástica e utilidades domésticas para
+              revenda.
             </p>
             <span className="footer-signature">Precisão em cada detalhe.</span>
           </div>
@@ -25,7 +26,9 @@ export function Footer() {
                   {item.label}
                 </Link>
               ))}
-              <Link href="/contato/">Contato</Link>
+              <Link href="/solucoes/#moldes">Ferramentaria e moldes</Link>
+              <Link href="/solucoes/#injecao">Injeção plástica</Link>
+              <Link href="/produtos/#personalizados">Personalizados</Link>
             </nav>
           </div>
           <div>
@@ -33,16 +36,16 @@ export function Footer() {
             {email ? (
               <a href={email}>{company.email}</a>
             ) : (
-              <p>E-mail a confirmar</p>
+              <Link href="/contato/">Preparar orçamento</Link>
             )}
             {whatsapp ? (
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
                 WhatsApp comercial
               </a>
             ) : (
-              <p>WhatsApp a confirmar</p>
+              <Link href="/revendedores/">Atendimento para revenda</Link>
             )}
-            <p>{company.address ?? "Endereço a confirmar"}</p>
+            <p>{company.address}</p>
             {company.socialLinks.length > 0 && (
               <nav aria-label="Redes sociais">
                 {company.socialLinks.map((link) => (
@@ -69,8 +72,8 @@ export function Footer() {
           </div>
         </div>
         <p className="footer-demo">
-          Apresentação para validação. Fotografias ilustrativas de terceiros;
-          não retratam instalações ou produtos da Beluga.
+          As fotografias industriais são ilustrativas e não retratam instalações
+          ou produtos da Beluga.
         </p>
       </div>
     </footer>
