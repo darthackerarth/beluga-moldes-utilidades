@@ -54,7 +54,7 @@ export default function CreditsPage() {
       <PageIntro
         eyebrow="Créditos"
         title="Imagens e suas origens."
-        description="Todas as fotografias são referências externas do segmento industrial. Elas não representam instalações, equipamentos ou produtos próprios da Beluga."
+        description="As fotografias industriais listadas aqui são referências externas. Elas não representam instalações, equipamentos ou produtos próprios da Beluga."
       />
       <section className="section">
         <div className="container prose">
@@ -99,9 +99,8 @@ export default function CreditsPage() {
           <h2>Tipografia e identidade</h2>
           <p>
             Inter e Manrope, distribuídas sob SIL Open Font License 1.1, com
-            licenças incluídas nos arquivos do site. O símbolo e a composição da
-            marca são uma proposta visual desenvolvida para esta apresentação e
-            aguardam aprovação pela empresa.
+            licenças incluídas nos arquivos do site. O desenho vetorial da
+            baleia segue a referência visual fornecida pela Beluga.
           </p>
         </div>
       </section>

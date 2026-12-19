@@ -10,3 +10,5 @@ dist/
 *.tsbuildinfo
 .qa/
 __pycache__/
+# Arquivos brutos de referência do cliente
+10002003*.jpg

@@ -129,7 +129,7 @@ function Request({
         <input type="hidden" name="form-name" value="comercial" />
         <input type="hidden" name="tipo" value={kind} />
         <input hidden name="bot-field" tabIndex={-1} autoComplete="off" />
-        <div className="fields">
+        <div key={kind} className="fields">
           <Field label="Nome" name="nome" />
           <Field label="Empresa" name="empresa" optional={!industrial} />
           <Field label="E-mail" name="email" type="email" />

@@ -12,11 +12,11 @@ export function ProductCard({
   const href = "/produtos/" + product.slug + "/";
   return (
     <article className={"product-card " + product.categoryId}>
-      {product.image && (
+      {product.images?.[0] && (
         <Link className="product-image-link" href={href}>
           <Image
-            src={product.image}
-            alt={product.title}
+            src={product.images[0].src}
+            alt={product.images[0].alt}
             fill
             sizes="(max-width:650px) 100vw, 33vw"
           />

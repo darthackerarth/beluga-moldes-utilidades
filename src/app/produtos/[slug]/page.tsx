@@ -47,6 +47,19 @@ export default async function ProductPage({
   const related = products.filter((item) => item.id !== product.id).slice(0, 3);
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: product.title,
+            description: product.description,
+            brand: { "@type": "Brand", name: "Beluga" },
+            category: category?.shortTitle,
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="section">
         <div className="container">
           <nav
@@ -63,17 +76,17 @@ export default async function ProductPage({
             <div>
               <p className="eyebrow">{category?.shortTitle}</p>
               <h1>{product.title}</h1>
-              {product.image && (
-                <div className="detail-photo">
+              {product.images?.map(({ src, alt }, i) => (
+                <div key={src} className="detail-photo">
                   <Image
-                    src={product.image}
-                    alt={product.title}
+                    src={src}
+                    alt={alt}
                     fill
-                    priority
-                    sizes="50vw"
+                    loading={i === 0 ? "eager" : "lazy"}
+                    sizes="(max-width:650px) 100vw, 50vw"
                   />
                 </div>
-              )}
+              ))}
             </div>
             <div className="detail-copy">
               <p className="lead">{product.description}</p>
