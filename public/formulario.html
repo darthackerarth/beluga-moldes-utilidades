@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <title>Solicitação comercial | Beluga</title>
+    <meta
+      name="description"
+      content="Formulário de atendimento comercial da Beluga"
+    />
+    <meta name="robots" content="noindex" />
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <h1>Atendimento comercial</h1>
+    <a href="/contato/">Solicitar orçamento</a>
+    <!-- Registro estático para detecção pelo Netlify Forms antes da hidratação do React. -->
+    <form
+      hidden
+      name="comercial"
+      method="post"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+      <input name="bot-field" /><input name="tipo" /><input name="nome" /><input
+        name="empresa"
+      /><input name="email" type="email" /><input name="telefone" /><input
+        name="assunto"
+      /><input name="local" /><input name="quantidade" /><input
+        name="segmento"
+      /><input name="material" /><input name="prazo" /><input
+        name="molde"
+      /><input name="cnpj" /><input name="estabelecimento" /><input
+        name="cor"
+      /><input name="personalizacao" /><textarea name="descricao"></textarea>
+    </form>
+  </body>
+</html>
