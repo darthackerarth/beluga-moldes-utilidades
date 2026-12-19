@@ -13,7 +13,7 @@ export interface Product {
   categoryId: CategoryId;
   description: string;
   details: string;
-  images?: { src: string; alt: string }[];
+  images?: { src: string; alt: string; print?: string; lid?: string }[];
   highlights: readonly string[];
 }
 

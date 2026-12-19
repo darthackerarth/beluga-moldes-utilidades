@@ -43,3 +43,4 @@ await crop(337, [
 await crop(338, [["menina-cega", 174, 46, 745, 650]]);
 await crop(339, [["velas", 128, 0, 863, 694]]);
 await crop(340, [["pesca", 44, 0, 844, 688]]);
+await crop(341, [["libertacao", 22, 8, 820, 678]]);

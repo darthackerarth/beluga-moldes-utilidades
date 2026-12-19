@@ -1,3 +1,4 @@
+import { CupGallery } from "@/components/products/cup-gallery";
 import Link from "next/link";
 import { PageIntro } from "@/components/ui/page-intro";
 import { ProductCatalog } from "@/features/catalog/components/product-catalog";
@@ -42,6 +43,7 @@ export default async function Catalog() {
         title="Utilidades domésticas e festas"
         description="Compare as séries, confira as embalagens e consulte a disponibilidade de cada produto com a equipe comercial."
       />
+      <CupGallery />
       <section className="section catalog-section">
         <div className="container">
           <h2>Linhas de produtos</h2>

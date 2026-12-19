@@ -12,12 +12,23 @@ const products = records.map((product) => {
   const images = slugs
     .map((slug, i) => ({
       src: "/images/produtos/" + slug + ".webp",
+      print: product.id === "santa" ? prints[i + 1] : undefined,
+      lid:
+        product.id === "santa"
+          ? ["pesca", "menina-cega"].includes(slug)
+            ? "branca"
+            : "marrom"
+          : undefined,
       alt:
         product.id === "santa"
           ? product.title + " e " + prints[i + 1]
           : product.title + " — " + product.description,
     }))
-    .filter(({ src }) => existsSync("public" + src)).map(image => ({...image,src:(process.env.NEXT_PUBLIC_BASE_PATH ?? "")+image.src}));
+    .filter(({ src }) => existsSync("public" + src))
+    .map((image) => ({
+      ...image,
+      src: (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + image.src,
+    }));
   return { ...product, images };
 });
 

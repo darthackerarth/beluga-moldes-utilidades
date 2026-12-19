@@ -1,3 +1,4 @@
+import { CupGallery } from "@/components/products/cup-gallery";
 import { Hero } from "@/components/home/hero";
 import { Industry } from "@/components/industry";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <CupGallery />
       <section className="section">
         <div className="container split">
           <div>
