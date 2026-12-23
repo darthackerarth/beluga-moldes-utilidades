@@ -1,5 +1,5 @@
-:HL["/beluga-moldes-utilidades/_next/static/css/77228414e241c13b.css","style"]
+:HL["/_next/static/css/77228414e241c13b.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"pratos-coloridos","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"produtos","h":131168,"c":"$Q2"}]]
-0:{"b":"wDjoZheISMJSDnpLWH8EZ","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"6dvjj1l8_2bzB2828TNdM","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

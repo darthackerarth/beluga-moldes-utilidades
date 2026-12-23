@@ -1,4 +1,4 @@
 User-Agent: *
-Disallow: /
+Allow: /
 
-Sitemap: https://beluga.example/sitemap.xml
+Sitemap: https://belugamoldeseutilidades.com.br/sitemap.xml
