@@ -1,4 +1,4 @@
-export type CategoryId = "copos" | "suportes" | "religiosos";
+export type CategoryId = "copos" | "suportes" | "religiosos" | "mesa";
 
 export interface ProductCategory {
   id: CategoryId;

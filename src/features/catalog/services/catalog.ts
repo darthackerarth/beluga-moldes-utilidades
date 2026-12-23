@@ -9,7 +9,7 @@ const products = records.map((product) => {
     product.id === "santa"
       ? ["menina-cega", "velas", "pesca", "libertacao"]
       : [product.slug];
-  const images = slugs
+  const images = (product.images ?? slugs
     .map((slug, i) => ({
       src: "/images/produtos/" + slug + ".webp",
       print: product.id === "santa" ? prints[i + 1] : undefined,
@@ -24,7 +24,7 @@ const products = records.map((product) => {
           ? product.title + " e " + prints[i + 1]
           : product.title + " — " + product.description,
     }))
-    .filter(({ src }) => existsSync("public" + src))
+    .filter(({ src }) => existsSync("public" + src)))
     .map((image) => ({
       ...image,
       src: (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + image.src,

@@ -1,4 +1,4 @@
-:HL["/beluga-moldes-utilidades/_next/static/chunks/3y5vrpyvtq1rp.css","style"]
+:HL["/beluga-moldes-utilidades/_next/static/css/77228414e241c13b.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"produtos","h":96,"c":"$Q2"}]]
-0:{"b":"t5hfAWBLgpe0aM-RTgYbY","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"wDjoZheISMJSDnpLWH8EZ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

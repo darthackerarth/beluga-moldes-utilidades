@@ -75,7 +75,7 @@ if sitemap.exists():
         if not target_path(loc.text, ROOT / 'index.html').is_file(): errors.append(f'Sitemap: rota ausente {loc.text}')
 
 product_pages = list((ROOT / 'produtos').glob('*/index.html'))
-if len(product_pages) != 7: errors.append('Esperadas sete páginas estáticas de produto.')
+if len(product_pages) != 9: errors.append('Esperadas nove páginas estáticas de produto.')
 if not list((ROOT / '_next/static').rglob('*.js')): errors.append('JavaScript estático não encontrado.')
 if errors:
     raise SystemExit('\n'.join(errors))

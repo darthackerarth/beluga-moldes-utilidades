@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"static/chunks/152-1a206713bb795721.js"
+3:"static/chunks/825-c965a35cb562309d.js"
+4:"static/chunks/app/layout-cf797e48ee974129.js"
+5:I[7067,["152","$2","825","$3","177","$4"],"Header"]
+6:I[717,[],""]
+7:I[4281,[],""]
+8:"static/chunks/app/page-688553edeca59411.js"
+9:I[7152,["152","$2","825","$3","974","$8"],""]
+a:I[3545,["152","$2","825","$3","974","$8"],"Image"]
+11:I[9088,[],"OutletBoundary"]
+12:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[9088,[],"$15"]
+17:"MetadataBoundary"
+18:I[9088,[],"$17"]
+19:I[9529,[],"IconMark"]
+:HL["/beluga-moldes-utilidades/_next/static/css/77228414e241c13b.css","style"]
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"not-found","children":[["$","p",null,{"className":"eyebrow justify-center","children":"PÁGINA NÃO ENCONTRADA"}],["$","h1",null,{"children":"Vamos encontrar o caminho."}],["$","p",null,{"children":"O endereço que você acessou não está disponível. Continue conhecendo a Beluga pela página inicial."}],["$","$L9",null,{"href":"/","className":"button button-primary ","children":"Voltar ao início"}]]}],null,["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$c"}}]]
+d:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/beluga-moldes-utilidades/_next/static/css/77228414e241c13b.css","precedence":"next"}]],["$","html",null,{"lang":"pt-BR","children":["$","body",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Beluga Moldes e Utilidades\"}"}}],["$","a",null,{"className":"skip-link","href":"#conteudo","children":"Pular para o conteúdo"}],["$","$L5",null,{}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","section",null,{"className":"not-found","children":[["$","p",null,{"className":"eyebrow justify-center","children":"PÁGINA NÃO ENCONTRADA"}],["$","h1",null,{"children":"Vamos encontrar o caminho."}],["$","p",null,{"children":"O endereço que você acessou não está disponível. Continue conhecendo a Beluga pela página inicial."}],["$","$L9",null,{"href":"/","className":"button button-primary ","children":"Voltar ao início"}]]}],[]]}]}],["$","footer",null,{"className":"site-footer","children":["$","div",null,{"className":"container","children":[["$","div",null,{"className":"footer-grid","children":[["$","div",null,{"className":"footer-brand","children":[["$","$L9",null,{"href":"/","className":"brand brand-light","aria-label":"Beluga Moldes e Utilidades — início","children":[["$","$La",null,{"src":"/beluga-moldes-utilidades/icon.svg","alt":"","width":65,"height":50}],["$","span",null,{"children":[["$","span",null,{"className":"brand-title","children":["beluga",["$","span",null,{"className":"brand-period","children":"."}]]}],["$","span",null,{"className":"brand-subtitle","children":"MOLDES E UTILIDADES"}]]}]]}],["$","p",null,{"children":"Ferramentaria, injeção plástica e utilidades domésticas para revenda."}],["$","span",null,{"className":"footer-signature","children":"Precisão em cada detalhe."}]]}],["$","div",null,{"children":[["$","h2",null,{"children":"Explore"}],["$","nav",null,{"aria-label":"Navegação do rodapé","children":[[["$","$L9","/",{"href":"/","children":"Início"}],["$","$L9","/sobre/",{"href":"/sobre/","children":"A Beluga"}],["$","$L9","/solucoes/",{"href":"/solucoes/","children":"Soluções industriais"}],["$","$L9","/produtos/",{"href":"/produtos/","children":"Catálogo"}],["$","$L9","/revendedores/",{"href":"/revendedores/","children":"Revenda"}],["$","$L9","/contato/#canais",{"href":"/contato/#canais","children":"Contato"}]],["$","$L9",null,{"href":"/solucoes/#moldes","children":"Ferramentaria e moldes"}],["$","$L9",null,{"href":"/solucoes/#injecao","children":"Injeção plástica"}],["$","$L9",null,{"href":"/produtos/#personalizados","children":"Personalizados"}]]}]]}],["$","div",null,{"children":[["$","h2",null,{"children":"Vamos conversar"}],["$","$L9",null,{"href":"/contato/","children":"Preparar orçamento"}],["$","$L9",null,{"href":"/revendedores/","children":"Atendimento para revenda"}],["$","p",null,{"children":null}],false]}]]}],["$","div",null,{"className":"footer-bottom","children":[["$","p",null,{"children":["© ",2026," ","Beluga Moldes e Utilidades","."]}],["$","div",null,{"children":[["$","$L9",null,{"href":"/privacidade/","children":"Privacidade"}],["$","$L9",null,{"href":"/creditos/","children":"Créditos das imagens"}]]}]]}],["$","p",null,{"className":"footer-demo","children":"As fotografias industriais são ilustrativas e não retratam instalações ou produtos da Beluga."}]]}]}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#123B67"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Beluga Moldes e Utilidades"}],["$","meta","1",{"name":"description","content":"Conheça a Beluga Moldes e Utilidades: moldes para injeção plástica, componentes e aplicações industriais."}],["$","meta","2",{"name":"application-name","content":"Beluga Moldes e Utilidades"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","link","4",{"rel":"icon","href":"/beluga-moldes-utilidades/icon.svg"}],["$","link","5",{"rel":"apple-touch-icon","href":"/beluga-moldes-utilidades/apple-icon.png"}],["$","$L19","6",{}]]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$c"}},"a":"$@1b","u":"$@1c","b":"wDjoZheISMJSDnpLWH8EZ"}
+13:null
+c:300
+1c:true
+c:C
+1b:0
+e:"$undefined"
+b:"$undefined"
+1a:"$undefined"
+14:"$undefined"

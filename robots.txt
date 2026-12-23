@@ -1,4 +1,4 @@
 User-Agent: *
-Allow: /
+Disallow: /
 
-Sitemap: https://darthackerarth.github.io/beluga-moldes-utilidades/sitemap.xml
+Sitemap: https://beluga.example/sitemap.xml
