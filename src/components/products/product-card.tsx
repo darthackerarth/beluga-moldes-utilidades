@@ -17,12 +17,13 @@ export function ProductCard({
         aria-label={`Conhecer ${product.title.toLowerCase()}`}
       >
         <Image
+          className={product.demonstrative ? undefined : "catalog-photo"}
           src={product.image}
           alt={product.imageAlt}
           fill
           sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
         />
-        <span className="image-label">Referência ilustrativa</span>
+        {product.demonstrative && <span className="image-label">Referência ilustrativa</span>}
       </Link>
       <div className="product-card-body">
         <p className="card-category">{category}</p>
@@ -31,7 +32,7 @@ export function ProductCard({
         </h3>
         <p>{product.description}</p>
         <Link href={`/produtos/${product.slug}/`} className="text-link">
-          Conhecer aplicação
+          {product.demonstrative ? "Conhecer aplicação" : "Ver produto"}
         </Link>
       </div>
     </article>

@@ -1,7 +1,8 @@
+import { mesa } from "./mesa";
 import type { ProductCategory } from "../types/product";
 
 /** Categorias provisórias: confirmar escopo com a Beluga antes da publicação comercial. */
-export const categories: readonly ProductCategory[] = [
+export const industrialCategories = [
   {
     id: "moldes",
     title: "Moldes para injeção plástica",
@@ -30,4 +31,6 @@ export const categories: readonly ProductCategory[] = [
     imageAlt:
       "Molde de injeção instalado em uma máquina de transformação de plástico",
   },
-];
+] as const satisfies readonly ProductCategory[];
+
+export const categories = [mesa, ...industrialCategories];

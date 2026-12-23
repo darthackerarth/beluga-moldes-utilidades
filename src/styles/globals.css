@@ -1854,3 +1854,26 @@ svg {
 .quality-section :focus-visible {
   outline-color: var(--sky);
 }
+
+.product-image-link img.catalog-photo,
+.detail-photo img.catalog-photo {
+  object-fit: contain;
+  filter: none;
+  transform: none;
+}
+.detail-photo:has(+ .detail-photo),
+.detail-photo + .detail-photo {
+  height: clamp(190px, 24vw, 320px);
+  margin-bottom: 1rem;
+}
+.catalog-materials {
+  margin: 1.5rem 0;
+  max-width: 75ch;
+}
+.catalog-materials summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.catalog-materials p {
+  margin-top: 0.75rem;
+}

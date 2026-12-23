@@ -1,7 +1,8 @@
+import { utilidades } from "./mesa";
 import type { Product } from "../types/product";
 
-/** Exemplos editoriais, sem estoque, preço ou promessa de fornecimento. */
 export const products: readonly Product[] = [
+  ...utilidades,
   {
     id: "demo-01",
     slug: "molde-de-injecao",

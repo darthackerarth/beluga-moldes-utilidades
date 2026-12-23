@@ -25,7 +25,7 @@ export async function generateMetadata({
   return product
     ? pageMetadata(
         product.title,
-        `${product.description} Referência demonstrativa da Beluga Moldes e Utilidades.`,
+        product.description,
         `/produtos/${slug}/`,
       )
     : {};
@@ -43,7 +43,7 @@ export default async function ProductPage({
     catalogService.listProducts(),
   ]);
   const category = categories.find((item) => item.id === product.categoryId);
-  const related = products.filter((item) => item.id !== product.id).slice(0, 3);
+  const related = products.filter((item) => item.id !== product.id && item.demonstrative === product.demonstrative).slice(0, 3);
   return (
     <>
       <section className="section">
@@ -62,6 +62,7 @@ export default async function ProductPage({
             <div>
               <div className="detail-photo">
                 <Image
+                  className={product.demonstrative ? undefined : "catalog-photo"}
                   src={product.image}
                   alt={product.imageAlt}
                   fill
@@ -69,29 +70,36 @@ export default async function ProductPage({
                   priority
                 />
               </div>
-              <p className="image-credit-caption">
+              {product.secondPhoto && (
+                <div className="detail-photo">
+                  <Image className="catalog-photo" src={product.secondPhoto.image}
+                    alt={product.secondPhoto.imageAlt} fill sizes="(max-width: 650px) 100vw, 55vw" />
+                </div>
+              )}
+              {product.demonstrative && <p className="image-credit-caption">
                 Fotografia externa de referência. Não representa produto próprio
                 da Beluga.
-              </p>
+              </p>}
             </div>
             <div className="detail-copy">
               <p className="eyebrow">
-                {category?.shortTitle} · {product.reference}
+                {category?.shortTitle}{product.reference && ` · ${product.reference}`}
               </p>
               <h1>{product.title}</h1>
               <p className="lead">{product.description}</p>
               <p>{product.details}</p>
-              <ul className="detail-highlights">
+              {product.highlights.length > 0 && <ul className="detail-highlights">
                 {product.highlights.map((highlight) => (
                   <li key={highlight}>
                     <Check size={16} aria-hidden="true" />
                     {highlight}
                   </li>
                 ))}
-              </ul>
+              </ul>}
               <ReferenceNote>
-                Referência demonstrativa. A apresentação não confirma
-                disponibilidade, especificações ou capacidade de produção.
+                {product.demonstrative
+                  ? "Referência demonstrativa. A apresentação não confirma disponibilidade, especificações ou capacidade de produção."
+                  : "As cores nas fotos são aproximadas. Consulte a Beluga para confirmar os nomes e a disponibilidade."}
               </ReferenceNote>
               <ButtonLink href="/contato/#canais">
                 <MessageSquare size={17} aria-hidden="true" />

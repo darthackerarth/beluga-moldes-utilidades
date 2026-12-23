@@ -1,4 +1,4 @@
-export type CategoryId = "moldes" | "componentes" | "utilidades";
+export type CategoryId = "moldes" | "componentes" | "utilidades" | "mesa";
 
 export interface ProductCategory {
   id: CategoryId;
@@ -19,7 +19,8 @@ export interface Product {
   details: string;
   image: string;
   imageAlt: string;
-  reference: string;
+  reference?: string;
+  secondPhoto?: { image: string; imageAlt: string };
   demonstrative: boolean;
   highlights: readonly string[];
 }

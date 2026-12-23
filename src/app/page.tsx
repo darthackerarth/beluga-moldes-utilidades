@@ -77,7 +77,7 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="solution-grid">
-            {categories.map((category, index) => {
+            {categories.filter((category) => category.id !== "mesa").map((category, index) => {
               const Icon = icons[index];
               return (
                 <article className="solution-card" key={category.id}>
@@ -193,7 +193,7 @@ export default async function HomePage() {
           </div>
           <p className="section-note flex items-start gap-2">
             <Shapes size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-            Catálogo demonstrativo. Consulte a Beluga para confirmar aplicações
+            Consulte a Beluga para confirmar aplicações
             e disponibilidade.
           </p>
         </div>

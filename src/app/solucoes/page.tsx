@@ -3,7 +3,7 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ReferenceNote } from "@/components/ui/reference-note";
 import { ContactBanner } from "@/components/layout/contact-banner";
-import { catalogService } from "@/features/catalog/services/catalog";
+import { industrialCategories as categories } from "@/features/catalog/data/categories";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -38,7 +38,6 @@ const details = {
   },
 };
 export default async function SolutionsPage() {
-  const categories = await catalogService.listCategories();
   return (
     <>
       <PageIntro

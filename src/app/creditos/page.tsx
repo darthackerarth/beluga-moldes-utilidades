@@ -54,7 +54,7 @@ export default function CreditsPage() {
       <PageIntro
         eyebrow="Créditos"
         title="Imagens e suas origens."
-        description="Todas as fotografias são referências externas do segmento industrial. Elas não representam instalações, equipamentos ou produtos próprios da Beluga."
+        description="As fotos das utilidades de mesa foram fornecidas pela Beluga. As fotografias industriais listadas aqui são referências externas. Elas não representam instalações, equipamentos ou produtos próprios da Beluga."
       />
       <section className="section">
         <div className="container prose">
